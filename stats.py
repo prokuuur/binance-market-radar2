@@ -120,18 +120,29 @@ def get_statistics(days=14):
             GROUP BY outcome
         """, (since,)).fetchall()
 
-        total = sum(count for _, count in rows)
-        wins = sum(count for outcome, count in rows
-                   if outcome in ("TP1", "TP2", "TP3"))
-        losses = sum(count for outcome, count in rows
-                     if outcome == "SL")
+        
+        results = dict(rows)
+
+        total = sum(results.values())
+
+        tp1 = results.get("TP1", 0)
+        tp2 = results.get("TP2", 0)
+        tp3 = results.get("TP3", 0)
+        losses = results.get("SL", 0)
+
+        wins = tp1 + tp2 + tp3
 
         win_rate = wins / total * 100 if total else 0
+
+
 
         return {
             "period_days": days,
             "total": total,
             "wins": wins,
+            "tp1": tp1,
+            "tp2": tp2,
+            "tp3": tp3,
             "losses": losses,
             "win_rate": round(win_rate, 2),
             "results": dict(rows)
