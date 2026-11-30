@@ -152,14 +152,15 @@ def get_statistics(days=14):
 def format_report(days=14):
     stats = get_statistics(days)
 
+    
     return (
-        f"BINANCE RADAR - {days} DAYS\n\n"
-        f"Closed signals: {stats['total']}\n"
-        f"Wins: {stats['wins']}\n"
-        f"Losses: {stats['losses']}\n"
-        f"Win Rate: {stats['win_rate']}%\n"
+        f"📊 BINANCE RADAR — {days} DAYS\n\n"
+        f"Closed signals: {stats['total']}\n\n"
+        f"🟢 TP1: {stats['tp1']}\n"
+        f"🟢 TP2: {stats['tp2']}\n"
+        f"🟢 TP3: {stats['tp3']}\n"
+        f"🔴 Stop Loss: {stats['losses']}\n\n"
+        f"✅ Wins: {stats['wins']}\n"
+        f"📈 Win Rate: {stats['win_rate']}%\n\n"
         f"Results: {stats['results']}"
     )
-
-
-init_db()
