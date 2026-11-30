@@ -115,7 +115,7 @@ def get_statistics(days=14):
         rows = conn.execute("""
             SELECT outcome, COUNT(*)
             FROM signals
-            WHERE created_at >= ?
+            WHERE closed_at >= ?
             AND status = 'CLOSED'
             GROUP BY outcome
         """, (since,)).fetchall()
